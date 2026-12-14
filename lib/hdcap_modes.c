@@ -33,43 +33,43 @@
 #define CEA 1
 
 static const hdcap_mode modes[] = {
-    /* name                     htot hact hst  vtot vact vst  pclk MHz  int  family */
-    { "640x480@60 (VESA)",       800,  640, 144, 525,  480, 35,  25.175, 0, 0 },
-    { "640x480@60 (27 MHz, Dreamcast/480p-style)", 858, 640, 172, 525, 480, 40, 27.000, 0, 0 },
-    { "640x480@72",              832,  640, 168, 520,  480, 31,  31.500, 0, 0 },
-    { "640x480@75",              840,  640, 184, 500,  480, 19,  31.500, 0, 0 },
-    { "640x480@85",              832,  640, 136, 509,  480, 28,  36.000, 0, 0 },
-    { "800x600@56",             1024,  800, 200, 625,  600, 24,  36.000, 0, 0 },
-    { "800x600@60",             1056,  800, 216, 628,  600, 27,  40.000, 0, 0 },
-    { "800x600@72",             1040,  800, 184, 666,  600, 29,  50.000, 0, 0 },
-    { "800x600@75",             1056,  800, 240, 625,  600, 24,  49.500, 0, 0 },
-    { "800x600@85",             1048,  800, 216, 631,  600, 30,  56.250, 0, 0 },
-    { "1024x768@60",            1344, 1024, 296, 806,  768, 35,  65.000, 0, 0 },
-    { "1024x768@70",            1328, 1024, 280, 806,  768, 35,  75.000, 0, 0 },
-    { "1024x768@75",            1312, 1024, 272, 800,  768, 31,  78.750, 0, 0 },
-    { "1024x768@85",            1376, 1024, 304, 808,  768, 39,  94.500, 0, 0 },
-    { "1152x864@60 (CVT)",      1520, 1152, 304, 895,  864, 28,  81.750, 0, 0 },
+    /* name                     htot hact hst  vtot vact vst  pclk MHz  int  family  clamp (0 = by pixel clock) */
+    { "640x480@60 (VESA)",       800,  640, 144, 525,  480, 35,  25.175, 0, 0, 0 },
+    { "640x480@60 (27 MHz, Dreamcast/480p-style)", 858, 640, 172, 525, 480, 40, 27.000, 0, 0, 0 },
+    { "640x480@72",              832,  640, 168, 520,  480, 31,  31.500, 0, 0, 0 },
+    { "640x480@75",              840,  640, 184, 500,  480, 19,  31.500, 0, 0, 0 },
+    { "640x480@85",              832,  640, 136, 509,  480, 28,  36.000, 0, 0, 0 },
+    { "800x600@56",             1024,  800, 200, 625,  600, 24,  36.000, 0, 0, 0 },
+    { "800x600@60",             1056,  800, 216, 628,  600, 27,  40.000, 0, 0, 0 },
+    { "800x600@72",             1040,  800, 184, 666,  600, 29,  50.000, 0, 0, 0 },
+    { "800x600@75",             1056,  800, 240, 625,  600, 24,  49.500, 0, 0, 0 },
+    { "800x600@85",             1048,  800, 216, 631,  600, 30,  56.250, 0, 0, 0 },
+    { "1024x768@60",            1344, 1024, 296, 806,  768, 35,  65.000, 0, 0, 0 },
+    { "1024x768@70",            1328, 1024, 280, 806,  768, 35,  75.000, 0, 0, 0 },
+    { "1024x768@75",            1312, 1024, 272, 800,  768, 31,  78.750, 0, 0, 0 },
+    { "1024x768@85",            1376, 1024, 304, 808,  768, 39,  94.500, 0, 0, 0 },
+    { "1152x864@60 (CVT)",      1520, 1152, 304, 895,  864, 28,  81.750, 0, 0, 0 },
     /* 1600x900@60 (reduced blanking) and 1280x960@60 share every total (1800 x 1000, 108 MHz), so
      * line and frame rates cannot tell them apart; the first entry wins in auto mode. 1600x900 is
      * the more common of the two today; choose 1280x960 manually. */
-    { "1600x900@60 (reduced blanking)", 1800, 1600, 176, 1000, 900, 99, 108.000, 0, 0 },
-    { "1280x960@60",            1800, 1280, 424, 1000, 960, 39, 108.000, 0, 0 },
-    { "1280x1024@60",           1688, 1280, 360, 1066, 1024, 41, 108.000, 0, 0 },
-    { "1280x1024@75",           1688, 1280, 392, 1066, 1024, 41, 135.000, 0, 0 },
-    { "1360x768@60",            1792, 1360, 368, 795,  768, 24,  85.500, 0, 0 },
-    { "1440x900@60",            1904, 1440, 384, 934,  900, 31, 106.500, 0, 0 },
-    { "1600x1200@60",           2160, 1600, 496, 1250, 1200, 49, 162.000, 0, 0 },
+    { "1600x900@60 (reduced blanking)", 1800, 1600, 176, 1000, 900, 99, 108.000, 0, 0, 0 },
+    { "1280x960@60",            1800, 1280, 424, 1000, 960, 39, 108.000, 0, 0, 0 },
+    { "1280x1024@60",           1688, 1280, 360, 1066, 1024, 41, 108.000, 0, 0, 0 },
+    { "1280x1024@75",           1688, 1280, 392, 1066, 1024, 41, 135.000, 0, 0, 0 },
+    { "1360x768@60",            1792, 1360, 368, 795,  768, 24,  85.500, 0, 0, 0 },
+    { "1440x900@60",            1904, 1440, 384, 934,  900, 31, 106.500, 0, 0, 0 },
+    { "1600x1200@60",           2160, 1600, 496, 1250, 1200, 49, 162.000, 0, 0, 0 },
     /* CEA-861 (component and VGA-connected video sources). Interlaced: vactive/vstart per field. */
-    { "720x480i (480i)",         858,  720, 119, 525,  240, 18,  13.500, 1, CEA },
-    { "720x576i (576i)",         864,  720, 132, 625,  288, 22,  13.500, 1, CEA },
-    { "720x480p (480p)",         858,  720, 122, 525,  480, 36,  27.000, 0, CEA },
-    { "720x576p (576p)",         864,  720, 132, 625,  576, 44,  27.000, 0, CEA },
-    { "1280x720p50",            1980, 1280, 260, 750,  720, 25,  74.250, 0, CEA },
-    { "1280x720p60",            1650, 1280, 260, 750,  720, 25,  74.250, 0, CEA },
-    { "1920x1080i50",           2640, 1920, 192, 1125, 540, 20,  74.250, 1, CEA },
-    { "1920x1080i60",           2200, 1920, 192, 1125, 540, 20,  74.250, 1, CEA },
-    { "1920x1080p50",           2640, 1920, 192, 1125, 1080, 41, 148.500, 0, CEA },
-    { "1920x1080p60",           2200, 1920, 192, 1125, 1080, 41, 148.500, 0, CEA },
+    { "720x480i (480i)",         858,  720, 119, 525,  240, 18,  13.500, 1, CEA, 0 },
+    { "720x576i (576i)",         864,  720, 132, 625,  288, 22,  13.500, 1, CEA, 0 },
+    { "720x480p (480p)",         858,  720, 122, 525,  480, 36,  27.000, 0, CEA, 0 },
+    { "720x576p (576p)",         864,  720, 132, 625,  576, 44,  27.000, 0, CEA, 0 },
+    { "1280x720p50",            1980, 1280, 260, 750,  720, 25,  74.250, 0, CEA, 0 },
+    { "1280x720p60",            1650, 1280, 260, 750,  720, 25,  74.250, 0, CEA, 0 },
+    { "1920x1080i50",           2640, 1920, 192, 1125, 540, 20,  74.250, 1, CEA, 0 },
+    { "1920x1080i60",           2200, 1920, 192, 1125, 540, 20,  74.250, 1, CEA, 0 },
+    { "1920x1080p50",           2640, 1920, 192, 1125, 1080, 41, 148.500, 0, CEA, 0 },
+    { "1920x1080p60",           2200, 1920, 192, 1125, 1080, 41, 148.500, 0, CEA, 0 },
     /* 15 kHz progressive: 240p/288p from consoles, home computers and arcade boards, as RGB on VGA
      * or YPbPr on Component. BT.601 sampling (13.5 MHz, 858/864 samples per line, 720 wide) with the
      * horizontal placement of 480i/576i; the window holds exactly one field's 240/288 lines, so the
@@ -86,8 +86,8 @@ static const hdcap_mode modes[] = {
      * fits whole (480i's 119/18 cropped 6 samples and a line, 133 cropped 20 samples); the Genesis
      * and Amiga then sit right of centre (margins about 55/22 and 72/26).
      * 288p: 576i's h-start; a PAL Amiga (lores, 313 lines) fits with margins 55/37. */
-    { "720x240p (240p, 15 kHz)", 858,  720, 114, 262,  240, 17,  13.500, 0, CEA },
-    { "720x288p (288p, 15 kHz)", 864,  720, 132, 312,  288, 22,  13.500, 0, CEA },
+    { "720x240p (240p, 15 kHz)", 858,  720, 114, 262,  240, 17,  13.500, 0, CEA, 0 },
+    { "720x288p (288p, 15 kHz)", 864,  720, 132, 312,  288, 22,  13.500, 0, CEA, 0 },
     /* Sharp X68000 768x512, 31 kHz, as the MiSTer FPGA core sends it: 568 lines at 34.08 kHz, 60 Hz
      * (the original machine runs the same 1104 x 568 raster at 31.5 kHz, 55 Hz; not verified here).
      * Measured live on a Human68k screen: at 1104 samples per line the picture is 768 samples wide
@@ -96,21 +96,28 @@ static const hdcap_mode modes[] = {
      * The core's line is a fraction of a sample off 1104 (1103 and 1105 are far worse), so the best
      * phase drifts slightly across the line: even at the best phase about 500 of 393,000 pixels of a
      * static screen change between frames (against about 12,800 at phase 0). */
-    { "768x512@60 (X68000, MiSTer)", 1104, 768, 263, 568, 512, 41, 37.627, 0, 0 },
+    { "768x512@60 (X68000, MiSTer)", 1104, 768, 263, 568, 512, 41, 37.627, 0, 0, 0 },
     /* Sharp X68000 24 kHz mode, as the MiSTer core sends it: 481 lines at 28.86 kHz, 60 Hz. Found
      * with the sharpness meter: scanning 800-1400 samples per line, the phase spread peaked sharply
      * at 944 (7.6 %, neighbours under 3 %); at 944 a moving game (Marble Madness) changed 534
      * pixels per frame, at the other peak, 1232, 6120. The picture starts 33 lines after v-sync and
      * runs 448 lines; that game's playfield is 576 wide from sample 288. The visible width is up to
      * the software, so the window is 640 wide from 256, centring 576 with room for wider screens. */
-    { "640x448@60 (X68000 24 kHz, MiSTer)", 944, 640, 256, 481, 448, 33, 27.245, 0, 0 },
+    { "640x448@60 (X68000 24 kHz, MiSTer)", 944, 640, 256, 481, 448, 33, 27.245, 0, 0, 0 },
     /* Atari System 2 arcade (25 kHz medium resolution), measured on the MiSTer FPGA 720 Degrees
      * core: 417 lines at 25.0 kHz, 59.94 Hz. At 880 samples per line the picture was 704 wide, 80 %
      * of the line, so a 512-pixel line is 640 in all (16.0 MHz); at 640 a static text bar stayed
      * unchanged at 7 of 8 phases, at 639 and 641 it flickered at most of them. 512x384 from 96/24,
      * with equal margins either side when the window is widened. The attract mode moves too much
      * for the sharpness-meter scan (about 96 % spread at every setting). */
-    { "512x384@60 (Atari System 2, MiSTer)", 640, 512, 96, 417, 384, 24, 15.997, 0, 0 },
+    { "512x384@60 (Atari System 2, MiSTer)", 640, 512, 96, 417, 384, 24, 15.997, 0, 0, 0 },
+    /* Dreamcast VGA with a 768-pixel picture on the same 27 MHz, 858 x 525 timing (FrCPS1 "Sharp":
+     * KOS bitmapx 80, border from clock 74). The picture starts 80 clocks after the HSYNC leading
+     * edge; with the Dreamcast's 64-clock HSYNC, the 27 MHz band's clamp (8 clocks after HSYNC ends,
+     * 8 wide: clocks 72-80) would end on the first pixel, so it clamps at 2 (clocks 66-74). Same
+     * line and frame rates as VESA 640x480: chosen only explicitly ("27 MHz" penalty in auto).
+     * New entries go at the end: OBS and hdcapd store the chosen mode as an index. */
+    { "768x480@60 (27 MHz, Dreamcast wide)", 858, 768, 80, 525, 480, 40, 27.000, 0, 0, 2 },
 };
 
 const hdcap_mode *hdcap_modes(size_t *count)
@@ -197,6 +204,8 @@ int hdcap_set_mode(hdcap *dev, hdcap_input in, const hdcap_mode *m, int hoffset,
     uint8_t r02;
     int r;
     hdcap_frontend fe = hdcap_frontend_for(in, m->pclk_mhz);
+    if (m->clamp_delay > 0)
+        fe.clamp_delay = (uint8_t)m->clamp_delay;
     if ((r = mst_write(dev, 0x03, fe.pll_gain)) < 0 || (r = mst_write(dev, 0x05, fe.clamp_delay)) < 0 ||
         (r = mst_write(dev, 0x06, fe.clamp_width)) < 0 ||
         (fe.hsync_width && (r = mst_write(dev, 0x07, fe.hsync_width)) < 0) ||

@@ -258,7 +258,7 @@ int main(int argc, char **argv)
             const hdcap_mode *all = hdcap_modes(&nm);
             if (have_custom && r == 1) {
                 custom_mode = (hdcap_mode){ "custom (-T)", custom[0], custom[1], custom[2], sig.vtotal, custom[3], custom[4],
-                                            custom[0] * sig.hfreq_hz / 1e6, sig.interlaced, 0 };
+                                            custom[0] * sig.hfreq_hz / 1e6, sig.interlaced, 0, 0 };
                 m = &custom_mode;
                 fprintf(stderr, "custom timing: %d samples per line at %.3f kHz = %.2f MHz\n", custom[0], sig.hfreq_hz / 1000,
                         custom_mode.pclk_mhz);

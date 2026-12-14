@@ -151,6 +151,7 @@ typedef struct {
     double pclk_mhz;
     int    interlaced;
     int    family;                    /* 0 = VESA/PC, 1 = CEA-861 video */
+    int    clamp_delay;               /* ADC clamp placement override (clocks after HSYNC ends); 0 = by pixel clock */
 } hdcap_mode;
 
 const hdcap_mode *hdcap_modes(size_t *count);
