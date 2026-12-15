@@ -16,14 +16,14 @@ Requirements: macOS 13 or later (Intel or Apple Silicon universal binaries), and
 cable. On USB 2.0 only Composite and S-Video fit.
 
 ## Install
-From the [Releases](https://github.com/maslevin/open-usb3hdcap/releases) page (current version: **0.4.1**):
-- **USB3HDCAP-0.4.1.pkg**: camera, audio input and the background service. Double-click it,
+From the [Releases](https://github.com/maslevin/open-usb3hdcap/releases) page (current version: **0.4.2**):
+- **USB3HDCAP-0.4.2.pkg**: camera, audio input and the background service. Double-click it,
   accept the notice, then open **USB3HDCAP** from Applications and click **Install Camera**. Approve
   it in System Settings → General → Login Items & Extensions. The app also picks the input and the
   deinterlacing mode. **After updating**, open the app and click **Install Camera** again: macOS keeps
   running the previous camera extension until the app asks it to replace it. To remove: in the app, click **Remove Camera**, then run
   `sudo "/Library/Application Support/open-usb3hdcap/uninstall.sh"`.
-- **usb3hdcap-obs-0.4.1-macos-universal.zip**: the OBS plugin. Unzip it, quit OBS and run
+- **usb3hdcap-obs-0.4.2-macos-universal.zip**: the OBS plugin. Unzip it, quit OBS and run
   `./install.sh` (see `INSTALL.md` inside).
 
 Both are signed with a Developer ID and notarized by Apple. Use one at a time: the camera/audio
@@ -63,8 +63,6 @@ open an issue with the **Test report** template. Working results are as valuable
   its 512-dot modes use a slower pixel clock, so it needs modes of its own. Interlaced X68000
   modes have not been tried on the core either.
 - Automatic sampling phase on PC VGA sources at their native resolutions.
-- The **Dreamcast 768-wide VGA** mode (new in 0.4.1, for homebrew such as FrCPS1's "Sharp" picture):
-  window position and black-level clamp on real hardware.
 - Other StarTech/YUAN models built on the same chips (for example the StarTech XCAPTURE-1).
 - Linux: the core library and `hdcap-capture` build there, but haven't been run.
 
