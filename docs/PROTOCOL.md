@@ -213,9 +213,10 @@ Bank 0: 0x03 PLL gain, 0x05/0x06 clamp delay/width, 0x07 sync output width, 0x39
 
 A mode can override the clamp delay (`hdcap_mode.clamp_delay`, 0 = by pixel clock). The Dreamcast 768-wide
 VGA mode uses 2: its picture starts 80 clocks after the 64-clock HSYNC's leading edge, and the
-27 MHz band's clamp (8 after HSYNC ends, 8 wide: clocks 72-80) would end on the first pixel. This
-assumes the clamp counts from the HSYNC trailing edge (the usual ADC convention); not yet confirmed
-on hardware.
+27 MHz band's clamp (8 after HSYNC ends, 8 wide) would end at or near the first pixel. On a
+Dreamcast, with delay 2 the first picture column is as bright as its neighbours. The same capture
+showed the window's horizontal start needs 83 for a picture at 80 clocks: the receiver's start
+counts about 3 clocks later than the source's HSYNC leading edge (seen at 27 MHz only).
 
 VGA clamps differently from component (0x2C = 0xCC, 0x39 = 0x00 in the VGA table), so 0x39 is
 only written for component.

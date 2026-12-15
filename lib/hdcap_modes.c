@@ -113,11 +113,13 @@ static const hdcap_mode modes[] = {
     { "512x384@60 (Atari System 2, MiSTer)", 640, 512, 96, 417, 384, 24, 15.997, 0, 0, 0 },
     /* Dreamcast VGA with a 768-pixel picture on the same 27 MHz, 858 x 525 timing (FrCPS1 "Sharp":
      * KOS bitmapx 80, border from clock 74). The picture starts 80 clocks after the HSYNC leading
-     * edge; with the Dreamcast's 64-clock HSYNC, the 27 MHz band's clamp (8 clocks after HSYNC ends,
-     * 8 wide: clocks 72-80) would end on the first pixel, so it clamps at 2 (clocks 66-74). Same
-     * line and frame rates as VESA 640x480: chosen only explicitly ("27 MHz" penalty in auto).
+     * edge, but measured on a Dreamcast the window needs hstart 83 to start on its first pixel
+     * (at 80 the first 3 columns were black and the last 3 cut off). With the Dreamcast's 64-clock
+     * HSYNC, the 27 MHz band's clamp (8 clocks after HSYNC ends, 8 wide) would end at or near the
+     * first pixel, so it clamps at 2; on hardware the first column is as bright as its neighbours.
+     * Same line and frame rates as VESA 640x480: chosen only explicitly ("27 MHz" penalty in auto).
      * New entries go at the end: OBS and hdcapd store the chosen mode as an index. */
-    { "768x480@60 (27 MHz, Dreamcast wide)", 858, 768, 80, 525, 480, 40, 27.000, 0, 0, 2 },
+    { "768x480@60 (27 MHz, Dreamcast wide)", 858, 768, 83, 525, 480, 40, 27.000, 0, 0, 2 },
 };
 
 const hdcap_mode *hdcap_modes(size_t *count)
