@@ -211,6 +211,12 @@ Bank 0: 0x03 PLL gain, 0x05/0x06 clamp delay/width, 0x07 sync output width, 0x39
 | 45–105 MHz (720p, 1080i, VESA) | 58 | 38 | 20 | 30 | Windows driver's component table, via mlaux/usb3hdcap; **live VGA**: 1024x768, 1152x864, 1280x720, 1360x768 (65–85.5 MHz) |
 | > 105 MHz (1080p, VESA) | E8 | 38 | 30 | A0 | same; **live VGA**: 1280x1024, 1440x900, 1600x900, 1600x1200 (106.5–162 MHz). Component HD not verified |
 
+A mode can override the clamp delay (`hdcap_mode.clamp_delay`, 0 = by pixel clock). The Dreamcast 768-wide
+VGA mode uses 2: its picture starts 80 clocks after the 64-clock HSYNC's leading edge, and the
+27 MHz band's clamp (8 after HSYNC ends, 8 wide: clocks 72-80) would end on the first pixel. This
+assumes the clamp counts from the HSYNC trailing edge (the usual ADC convention); not yet confirmed
+on hardware.
+
 VGA clamps differently from component (0x2C = 0xCC, 0x39 = 0x00 in the VGA table), so 0x39 is
 only written for component.
 
