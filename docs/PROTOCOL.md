@@ -216,7 +216,8 @@ VGA mode uses 2: its picture starts 80 clocks after the 64-clock HSYNC's leading
 27 MHz band's clamp (8 after HSYNC ends, 8 wide) would end at or near the first pixel. On a
 Dreamcast, with delay 2 the first picture column is as bright as its neighbours. The same capture
 showed the window's horizontal start needs 83 for a picture at 80 clocks: the receiver's start
-counts about 3 clocks later than the source's HSYNC leading edge (seen at 27 MHz only).
+counts about 3 clocks later than the source's HSYNC leading edge (seen at 27 MHz only; the 640
+Dreamcast mode uses 175 for KOS's bitmapx 172 for the same reason).
 
 VGA clamps differently from component (0x2C = 0xCC, 0x39 = 0x00 in the VGA table), so 0x39 is
 only written for component.

@@ -35,7 +35,9 @@
 static const hdcap_mode modes[] = {
     /* name                     htot hact hst  vtot vact vst  pclk MHz  int  family  clamp (0 = by pixel clock) */
     { "640x480@60 (VESA)",       800,  640, 144, 525,  480, 35,  25.175, 0, 0, 0 },
-    { "640x480@60 (27 MHz, Dreamcast/480p-style)", 858, 640, 172, 525, 480, 40, 27.000, 0, 0, 0 },
+    /* Dreamcast VGA (KOS bitmapx 172): the window starts 3 clocks later than the source's picture,
+     * measured on a Dreamcast (at 172 the first 3 columns were black). */
+    { "640x480@60 (27 MHz, Dreamcast/480p-style)", 858, 640, 175, 525, 480, 40, 27.000, 0, 0, 0 },
     { "640x480@72",              832,  640, 168, 520,  480, 31,  31.500, 0, 0, 0 },
     { "640x480@75",              840,  640, 184, 500,  480, 19,  31.500, 0, 0, 0 },
     { "640x480@85",              832,  640, 136, 509,  480, 28,  36.000, 0, 0, 0 },
